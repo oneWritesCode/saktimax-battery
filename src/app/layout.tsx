@@ -54,16 +54,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          inter.variable,
-          spaceGrotesk.variable,
-          "min-h-screen bg-background font-sans antialiased",
-        )}
-      >
+    <html lang="en">
+      <body className={cn(
+        inter.variable,
+        spaceGrotesk.variable,
+        "min-h-screen bg-background font-sans antialiased"
+      )}>
         <LoadingScreen />
-        <div className="relative flex min-h-screen flex-col">
+        <div className="relative flex min-h-screen flex-col overflow-x-hidden">
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

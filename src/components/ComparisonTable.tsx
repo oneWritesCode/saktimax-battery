@@ -50,7 +50,8 @@ export function ComparisonTable() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto overflow-hidden rounded-3xl border border-border bg-background shadow-2xl">
+        {/* Desktop Table View */}
+        <div className="hidden sm:block max-w-4xl mx-auto overflow-hidden rounded-3xl border border-border bg-background shadow-2xl">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-surface border-b border-border">
@@ -74,9 +75,11 @@ export function ComparisonTable() {
                   <td className="p-6 font-medium text-text-primary">
                     {item.feature}
                   </td>
-                  <td className="p-6 text-text-muted flex items-center gap-2">
-                    <X size={16} className="text-red-500 shrink-0" />
-                    {item.cheap}
+                  <td className="p-6 text-text-muted">
+                    <div className="flex items-center gap-2">
+                      <X size={16} className="text-red-500 shrink-0" />
+                      {item.cheap}
+                    </div>
                   </td>
                   <td className="p-6 text-text-primary font-bold">
                     <div className="flex items-center gap-2">
@@ -88,6 +91,38 @@ export function ComparisonTable() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Stacked Card View */}
+        <div className="sm:hidden space-y-4">
+          {comparisons.map((item, idx) => (
+            <motion.div
+              key={item.feature}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.05 }}
+              className="p-6 rounded-2xl border border-border bg-background shadow-lg space-y-4"
+            >
+              <h3 className="font-bold text-lg border-b border-border pb-2">{item.feature}</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase font-bold text-text-muted tracking-wider">Cheap Battery</p>
+                  <div className="flex items-center gap-1.5 text-sm text-text-muted">
+                    <X size={14} className="text-red-500 shrink-0" />
+                    {item.cheap}
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase font-bold text-brand-green tracking-wider">Saktimax Battery</p>
+                  <div className="flex items-center gap-1.5 text-sm font-bold text-text-primary">
+                    <Check size={14} className="text-brand-green shrink-0" />
+                    {item.saktimax}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

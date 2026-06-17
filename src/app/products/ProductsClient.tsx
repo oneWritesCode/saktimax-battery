@@ -39,13 +39,13 @@ export default function ProductsClient() {
   }, [activeCategory])
 
   return (
-    <div className="pt-32 pb-24 min-h-screen">
+    <div className="pt-32 pb-16 md:pb-24 min-h-screen">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center text-center space-y-4 mb-16">
+        <div className="flex flex-col items-center text-center space-y-3 md:space-y-4 mb-12 md:mb-16">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-bold tracking-tight"
+            className="text-3xl md:text-4xl lg:text-6xl font-bold tracking-tight"
           >
             Our Battery Range
           </motion.h1>
@@ -53,20 +53,20 @@ export default function ProductsClient() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-text-muted text-lg max-w-2xl"
+            className="text-text-muted text-base md:text-lg max-w-2xl"
           >
             Explore our collection of high-quality LiFePO4 batteries designed for durability and performance.
           </motion.p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex overflow-x-auto pb-4 sm:pb-0 sm:flex-wrap sm:justify-center gap-2 md:gap-3 mb-10 md:mb-12 no-scrollbar scroll-smooth px-4 -mx-4">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
               className={cn(
-                "px-6 py-2.5 rounded-full text-sm font-bold transition-all border",
+                "px-5 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-bold transition-all border whitespace-nowrap",
                 activeCategory === cat.id
                   ? "bg-brand-green border-brand-green text-white shadow-lg shadow-brand-green/20"
                   : "bg-surface border-border text-text-muted hover:border-brand-green hover:text-brand-green"
@@ -80,7 +80,7 @@ export default function ProductsClient() {
         {/* Product Grid */}
         <motion.div 
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           <AnimatePresence mode="popLayout">
             {isPending ? (
@@ -96,8 +96,8 @@ export default function ProductsClient() {
         </motion.div>
 
         {filteredProducts.length === 0 && (
-          <div className="py-24 text-center">
-            <p className="text-text-muted text-lg italic">No products found in this category.</p>
+          <div className="py-20 md:py-24 text-center">
+            <p className="text-text-muted text-base md:text-lg italic">No products found in this category.</p>
           </div>
         )}
       </div>

@@ -11,7 +11,7 @@
     --accent-glow: rgba(22, 163, 74, 0.1);
     --text-primary: #111827;
     --text-muted: #6B7280;
-    --topo-line-color: rgba(16, 185, 129, 0.18);
+    --topo-line-color: rgba(22, 163, 74, 0.18);
   }
 
   body {
@@ -23,15 +23,23 @@
   .glow-green {
     box-shadow: 0 0 20px var(--accent-glow);
   }
-  
+
   .bg-grid {
-    background-image: 
-      linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px), 
+    background-image: linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  
+
   .topo-fill {
     fill: var(--topo-line-color);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

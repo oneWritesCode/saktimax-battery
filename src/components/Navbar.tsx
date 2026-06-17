@@ -40,14 +40,14 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center group">
-            <Image
-              src="/logo.png"
-              alt="Saktimax Energy Logo"
-              width={160}
-              height={40}
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <div className="relative">
+              <Battery className="h-7 w-7 md:h-8 md:w-8 text-text-primary group-hover:text-brand-green transition-colors" />
+              <Zap className="h-3 w-3 md:h-4 md:w-4 text-brand-green absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 fill-brand-green" />
+            </div>
+            <span className="font-bold text-lg md:text-xl tracking-tight text-text-primary">
+              SAKTIMAXX <span className="hidden xs:inline text-brand-green">ENERGY</span>
+            </span>
           </Link>
 
           {/* Desktop Nav */}
@@ -85,13 +85,13 @@ export function Navbar() {
           </div>
 
           {/* Mobile Toggle */}
-          <div className="flex md:hidden items-center gap-4">
+          <div className="flex md:hidden items-center gap-2">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-text-primary"
+              className="p-2 text-text-primary min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Toggle menu"
             >
-              {isOpen ? <X /> : <Menu />}
+              {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </div>
@@ -106,16 +106,16 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-surface border-b border-border overflow-hidden"
           >
-            <div className="flex flex-col p-4 gap-4">
+            <div className="flex flex-col p-4 gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
                   className={cn(
-                    "text-lg font-medium py-2 transition-colors",
+                    "text-lg font-bold py-4 px-4 transition-colors rounded-xl hover:bg-brand-green/10",
                     pathname === link.href
-                      ? "text-brand-green"
+                      ? "text-brand-green bg-brand-green/5"
                       : "text-text-primary",
                   )}
                 >
@@ -125,7 +125,7 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-3 bg-brand-green text-white rounded-xl text-center font-bold"
+                className="w-full mt-2 py-4 bg-brand-green text-white rounded-xl text-center font-bold shadow-lg shadow-brand-green/20"
               >
                 Get a Quote
               </Link>
