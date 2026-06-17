@@ -2,32 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background: #FFF;
+    --surface: #F3F4F6;
+    --border: #E5E7EB;
+    --accent-green: #16A34A;
+    --accent-glow: rgba(22, 163, 74, 0.1);
+    --text-primary: #111827;
+    --text-muted: #6B7280;
+    --topo-line-color: rgba(16, 185, 129, 0.18);
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .glow-green {
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  
+  .bg-grid {
+    background-image: 
+      linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px), 
+      linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .topo-fill {
+    fill: var(--topo-line-color);
   }
 }

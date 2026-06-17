@@ -6,12 +6,24 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        background: "var(--background)",
+        surface: "var(--surface)",
+        border: "var(--border)",
+        brand: {
+          green: "var(--accent-green)",
+          glow: "var(--accent-glow)",
+        },
+        text: {
+          primary: "var(--text-primary)",
+          muted: "var(--text-muted)",
+        },
+      },
+      fontFamily: {
+        sans: ["var(--font-space-grotesk)", "var(--font-inter)", "sans-serif"],
       },
     },
   },
